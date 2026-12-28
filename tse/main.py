@@ -41,9 +41,9 @@ class Env:
     scriptfile = SCRIPTFILE
 
     def __init__(self, execute, statement, begin, end, input_encoding, output_encoding,
-                 module, module_star, script_file, inplace, ignore_case, field_separator, files):
+                 module, module_star, script_file, inplace, ignore_case, field_separator, files, no_strip=False):
         self.ignore_case = ignore_case
-        self.field_separator = field_separator
+        self.field_separator = field_separator or (r"\s+" if no_strip else None)
 
         if execute:
             self.exec_actions = self.build_code(False, (s for b in execute for s in b))
@@ -429,6 +429,9 @@ def getargparser():
     parser.add_argument('--ignore-case', '-i', action='store_true',
                         help='ignore case distinctions.')
     parser.add_argument(
+        '--no-strip', action='store_true',
+        help='keep empty fields at the edges when splitting on whitespace.')
+    parser.add_argument(
         '--field-separator', '-F', action='store', type=argstr,
         help='regular expression used to separate fields.')
     parser.add_argument(
@@ -468,7 +471,7 @@ def main():
     env = Env(
         args.execute, args.statement, args.begin, args.end, args.input_encoding, args.output_encoding,
         args.module, args.module_star, args.script_file, args.inplace, args.ignore_case,
-        args.field_separator, args.FILE)
+        args.field_separator, args.FILE, no_strip=args.no_strip)
 
     run(env)
 

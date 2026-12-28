@@ -42,7 +42,7 @@ Command line options
   usage: tse [-h] [--statement PATTERN [ACTION ...]]
              [--execute EXECUTE [EXECUTE ...]] [--begin BEGIN [BEGIN ...]]
              [--end END [END ...]] [--ignore-case]
-             [--field-separator FIELD_SEPARATOR] [--inplace EXTENSION]
+             [--no-strip] [--field-separator FIELD_SEPARATOR] [--inplace EXTENSION]
              [--input-encoding INPUT_ENCODING]
              [--output-encoding OUTPUT_ENCODING] [--script-file SCRIPT_FILE]
              [--module MODULE] [--module-star MODULE_STAR] [--version]
@@ -64,6 +64,7 @@ Command line options
     --end END [END ...], -e END [END ...]
                           action invoked after input files have been exhausted.
     --ignore-case, -i     ignore case distinctions.
+    --no-strip            keep empty fields at the edges when splitting on whitespace.
     --field-separator FIELD_SEPARATOR, -F FIELD_SEPARATOR
                           regular expression used to separate fields.
     --inplace EXTENSION   edit files in-place.

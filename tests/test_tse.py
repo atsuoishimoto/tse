@@ -44,7 +44,7 @@ class _TestBase(unittest.TestCase):
         env = tse.main.Env(args.execute, args.statement, args.begin, args.end,
                            args.input_encoding, args.output_encoding, args.module,
                            args.module_star, args.script_file, args.inplace, args.ignore_case,
-                           args.field_separator, [self.testfilename])
+                           args.field_separator, [self.testfilename], no_strip=args.no_strip)
 
         return tse.main.run(env)
 
@@ -190,6 +190,16 @@ class TestInplace(_TestBase):
 
 
 class TestSeparator(_TestBase):
+
+    def testNoStrip(self):
+        result = self._run(
+            ["--no-strip", "-s", ".*", "a=L0"], u"  A B\tC  \n")
+        self.assertEqual(result['a'], [u"", u"A", u"B", u"C", u""])
+
+    def testNoStripWithSeparator(self):
+        result = self._run(
+            ["--no-strip", "-F", ",", "-s", ".*", "a=L0"], u" A,B ")
+        self.assertEqual(result['a'], [u" A", u"B "])
 
     def testSeparator(self):
         globals = self._run(
